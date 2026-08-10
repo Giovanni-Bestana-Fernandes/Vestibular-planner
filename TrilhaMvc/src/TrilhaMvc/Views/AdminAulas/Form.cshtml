@@ -1,0 +1,126 @@
+@model LessonFormVm
+@{
+    Layout = "_AuthenticatedLayout";
+    var isEdit = Model.Id.HasValue;
+}
+
+<div class="container-fluid py-4" style="max-width:48rem">
+    <a class="d-inline-flex align-items-center gap-1 small text-muted-soft text-decoration-none mb-3" asp-controller="AdminAulas" asp-action="Index">
+        @Svg("arrow-left") Voltar
+    </a>
+    <h1 class="fw-bold mb-4">@(isEdit ? "Editar aula" : "Nova aula")</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 small" asp-validation-summary="All"></div>
+    }
+
+    <form asp-controller="AdminAulas" asp-action="Salvar" method="post" class="card-soft mb-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label class="form-label small">Matéria</label>
+                <select asp-for="Materia" class="form-select">
+                    <option value="">Selecione</option>
+                    @foreach (var m in Vestibulares.Materias)
+                    {
+                        <option value="@m" selected="@(Model.Materia == m)">@m</option>
+                    }
+                </select>
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label small">Tópico</label>
+                <input asp-for="Topico" class="form-control" />
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label small">Subtópico (opcional)</label>
+                <input asp-for="Subtopico" class="form-control" />
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label small">Ordem</label>
+                <input asp-for="Ordem" type="number" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label small">Título</label>
+            <input asp-for="Titulo" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small">Descrição</label>
+            <input asp-for="Descricao" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small">URL do vídeo (YouTube ou Vimeo)</label>
+            <input asp-for="VideoUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." />
+        </div>
+        <div class="mb-3">
+            <label class="form-label small">Conteúdo (Markdown)</label>
+            <textarea asp-for="ConteudoMd" rows="10" class="form-control font-monospace small" placeholder="# Título&#10;&#10;Texto da aula em **markdown**..."></textarea>
+        </div>
+        <div class="form-check mb-3">
+            <input asp-for="Publicada" class="form-check-input" />
+            <label class="form-check-label small" asp-for="Publicada">Publicada (visível aos alunos)</label>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+
+    @if (isEdit)
+    {
+        <section class="card-soft">
+            <div class="d-flex align-items-center justify-content-between mb-3">
+                <h2 class="h6 fw-semibold mb-0">Exercícios</h2>
+                <form asp-controller="AdminAulas" asp-action="AdicionarExercicio" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="aulaId" value="@Model.Id" />
+                    <button type="submit" class="btn btn-sm btn-primary">@Svg("plus") Adicionar</button>
+                </form>
+            </div>
+
+            @if (!Model.Exercicios.Any())
+            {
+                <p class="small text-muted-soft mb-0">Nenhum exercício ainda.</p>
+            }
+
+            @for (var i = 0; i < Model.Exercicios.Count; i++)
+            {
+                var ex = Model.Exercicios[i];
+                <div class="border rounded-3 p-3 mb-3">
+                    <form asp-controller="AdminAulas" asp-action="SalvarExercicio" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="aulaId" value="@Model.Id" />
+                        <input type="hidden" name="Id" value="@ex.Id" />
+                        <input type="hidden" name="Ordem" value="@ex.Ordem" />
+                        <textarea name="Enunciado" rows="2" class="form-control form-control-sm mb-2">@ex.Enunciado</textarea>
+                        <div class="d-flex flex-column gap-1">
+                            @foreach (var letra in new[] { "A", "B", "C", "D", "E" })
+                            {
+                                <div class="d-flex align-items-center gap-2">
+                                    <label class="d-flex align-items-center gap-1 small" style="width:2.5rem">
+                                        <input type="radio" name="Correta" value="@letra" checked="@(ex.Correta == letra)" /> @letra
+                                    </label>
+                                    <input name="Alternativas[@letra]" value="@(ex.Alternativas.GetValueOrDefault(letra, ""))" class="form-control form-control-sm" placeholder="Alternativa @letra" />
+                                </div>
+                            }
+                        </div>
+                        <textarea name="Explicacao" rows="2" placeholder="Explicação" class="form-control form-control-sm mt-2">@ex.Explicacao</textarea>
+                        <div class="d-flex justify-content-end mt-2">
+                            <button type="submit" class="btn btn-sm btn-primary">Salvar</button>
+                        </div>
+                    </form>
+                    <form asp-controller="AdminAulas" asp-action="ExcluirExercicio" method="post" class="mt-1" onsubmit="return confirm('Excluir exercício?')">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@ex.Id" />
+                        <input type="hidden" name="aulaId" value="@Model.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-soft">@Svg("trash") Excluir</button>
+                    </form>
+                </div>
+            }
+        </section>
+    }
+</div>

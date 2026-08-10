@@ -1,0 +1,60 @@
+@{
+    var path = ViewContext.HttpContext.Request.Path.Value ?? "";
+    var isAdmin = User.IsInRole("Admin");
+    Func<string, bool> isActive = p => path == p || path.StartsWith(p + "/", StringComparison.OrdinalIgnoreCase);
+}
+<nav class="trilha-sidebar" id="trilha-sidebar">
+    <a class="trilha-sidebar-brand" asp-controller="Dashboard" asp-action="Index">
+        @Svg("graduation-cap", "icon text-accent")
+        <span>Trilha</span>
+    </a>
+
+    <div class="trilha-sidebar-group">
+        <div class="trilha-sidebar-label">Estudo</div>
+        <a class="trilha-sidebar-link @(isActive("/Dashboard") ? "active" : "")" asp-controller="Dashboard" asp-action="Index">
+            @Svg("dashboard") <span>Dashboard</span>
+        </a>
+        <a class="trilha-sidebar-link @(isActive("/Plano") ? "active" : "")" asp-controller="Plano" asp-action="Index">
+            @Svg("calendar") <span>Plano</span>
+        </a>
+    </div>
+
+    <div class="trilha-sidebar-group">
+        <div class="trilha-sidebar-label">Matérias</div>
+        @foreach (var materia in Vestibulares.MateriasSidebar)
+        {
+            <a class="trilha-sidebar-link @(path == $"/Curso/{Uri.EscapeDataString(materia)}" ? "active" : "")"
+               asp-controller="Curso" asp-action="Index" asp-route-materia="@materia">
+                @Svg("book") <span>@materia</span>
+            </a>
+        }
+    </div>
+
+    @if (isAdmin)
+    {
+        <div class="trilha-sidebar-group">
+            <div class="trilha-sidebar-label">Admin</div>
+            <a class="trilha-sidebar-link @(path == "/Admin" ? "active" : "")" asp-controller="Admin" asp-action="Index">
+                @Svg("shield") <span>Visão geral</span>
+            </a>
+            <a class="trilha-sidebar-link @(isActive("/Admin/Lacunas") ? "active" : "")" asp-controller="Admin" asp-action="Lacunas">
+                @Svg("alert-triangle") <span>Lacunas</span>
+            </a>
+            <a class="trilha-sidebar-link @(isActive("/AdminAulas") ? "active" : "")" asp-controller="AdminAulas" asp-action="Index">
+                @Svg("book") <span>Aulas</span>
+            </a>
+        </div>
+    }
+
+    <div class="trilha-sidebar-footer">
+        <a class="trilha-sidebar-link @(isActive("/Perfil") ? "active" : "")" asp-controller="Perfil" asp-action="Index">
+            @Svg("user") <span>Perfil</span>
+        </a>
+        <form asp-controller="Account" asp-action="Logout" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="trilha-sidebar-link border-0 bg-transparent w-100 text-start">
+                @Svg("logout") <span>Sair</span>
+            </button>
+        </form>
+    </div>
+</nav>

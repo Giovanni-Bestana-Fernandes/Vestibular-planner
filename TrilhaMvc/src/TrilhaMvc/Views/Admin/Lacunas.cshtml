@@ -1,0 +1,73 @@
+@model List<ContentGapVm>
+@{
+    Layout = "_AuthenticatedLayout";
+    var materiaFiltro = ViewData["MateriaFiltro"] as string;
+    var vestibularFiltro = ViewData["VestibularFiltro"] as string;
+}
+
+<div class="container-fluid py-4" style="max-width:72rem">
+    <header class="mb-4">
+        <h1 class="fw-bold">Lacunas de conteúdo</h1>
+        <p class="text-muted-soft mb-0">Tópicos do currículo de referência cruzados com as aulas publicadas.</p>
+    </header>
+
+    <form method="get" asp-controller="Admin" asp-action="Lacunas" class="d-flex flex-wrap gap-2 mb-3">
+        <select name="materia" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+            <option value="">Todas as matérias</option>
+            @foreach (var m in Vestibulares.Materias)
+            {
+                <option value="@m" selected="@(materiaFiltro == m)">@m</option>
+            }
+        </select>
+        <select name="vestibular" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+            <option value="">Todos os vestibulares</option>
+            @foreach (var v in Vestibulares.Lista)
+            {
+                <option value="@v.Id" selected="@(vestibularFiltro == v.Id)">@v.Nome</option>
+            }
+        </select>
+    </form>
+
+    <div class="card-soft p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0 align-middle">
+                <thead style="background-color: var(--bg-secondary)">
+                    <tr>
+                        <th class="px-3">Matéria</th>
+                        <th>Vestibular</th>
+                        <th>Tópico</th>
+                        <th>Subtópico</th>
+                        <th>Status</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="px-3 fw-medium">@r.Materia</td>
+                            <td class="text-muted-soft text-uppercase small">@r.Vestibular</td>
+                            <td>@r.Topico</td>
+                            <td class="text-muted-soft">@(r.Subtopico ?? "—")</td>
+                            <td>
+                                <span class="badge-pill-soft badge-status-@r.Status">
+                                    @(r.Status == "lacuna" ? "Sem aula" : r.Status == "parcial" ? $"{r.Aulas} aula" : $"{r.Aulas} aulas")
+                                </span>
+                            </td>
+                            <td>
+                                <a class="small text-accent" asp-controller="AdminAulas" asp-action="Nova"
+                                   asp-route-materia="@r.Materia" asp-route-topico="@r.Topico" asp-route-subtopico="@r.Subtopico">
+                                    @Svg("plus") criar aula
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="p-4 text-center small text-muted-soft mb-0">Nenhum tópico com esses filtros.</p>
+        }
+    </div>
+</div>

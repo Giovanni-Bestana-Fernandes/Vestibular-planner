@@ -1,0 +1,54 @@
+@model List<LessonListItemVm>
+@{
+    Layout = "_AuthenticatedLayout";
+    var materia = (string)ViewData["Materia"]!;
+    var porTopico = Model.GroupBy(a => a.Topico).ToList();
+}
+
+<div class="container-fluid py-4" style="max-width:56rem">
+    <header class="mb-4">
+        <p class="small text-muted-soft mb-1">Matéria</p>
+        <h1 class="fw-bold">@materia</h1>
+    </header>
+
+    @if (!Model.Any())
+    {
+        <div class="card-soft-dashed">
+            @Svg("book", "icon-lg text-accent")
+            <p class="mt-3 fw-medium mb-1">Ainda não há aulas publicadas nessa matéria.</p>
+            <p class="small text-muted-soft mb-0">O admin está preparando o conteúdo.</p>
+        </div>
+    }
+    else
+    {
+        foreach (var grupo in porTopico)
+        {
+            <section class="card-soft mb-3">
+                <h2 class="h6 fw-semibold">@grupo.Key</h2>
+                <div class="mt-2">
+                    @foreach (var a in grupo)
+                    {
+                        <a class="d-flex align-items-center gap-3 py-2 text-decoration-none text-body border-top"
+                           asp-controller="Curso" asp-action="Aula" asp-route-materia="@materia" asp-route-aulaId="@a.Id">
+                            @if (a.Status == "concluida")
+                            {
+                                @Svg("check-circle", "icon text-success")
+                            }
+                            else
+                            {
+                                @Svg("play-circle", "icon text-muted-soft")
+                            }
+                            <div class="flex-grow-1">
+                                <p class="fw-medium mb-0">@a.Titulo</p>
+                                @if (!string.IsNullOrEmpty(a.Subtopico))
+                                {
+                                    <p class="small text-muted-soft mb-0">@a.Subtopico</p>
+                                }
+                            </div>
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    }
+</div>

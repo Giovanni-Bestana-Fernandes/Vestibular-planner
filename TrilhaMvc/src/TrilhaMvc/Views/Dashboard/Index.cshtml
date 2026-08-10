@@ -1,0 +1,83 @@
+@model DashboardVm
+@{
+    Layout = "_AuthenticatedLayout";
+}
+
+<div class="container-fluid py-4" style="max-width:72rem">
+    <header class="mb-4">
+        <h1 class="fw-bold">Bem-vindo de volta</h1>
+        <p class="text-muted-soft mb-0">Continue sua trilha de onde parou.</p>
+    </header>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="card-soft h-100">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("flame") Sequência atual</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem">@Model.CurrentStreak</div>
+                <div class="small text-muted-soft">dias seguidos estudando</div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card-soft h-100">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("trophy") Maior sequência</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem">@Model.LongestStreak</div>
+                <div class="small text-muted-soft">recorde pessoal</div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card-soft h-100">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("book-check") Aulas concluídas</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem">@Model.AulasNaSemana</div>
+                <div class="small text-muted-soft">nos últimos 7 dias</div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.UltimaAulaMateria is not null)
+    {
+        <div class="card-soft mb-4">
+            <div class="d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                <div>
+                    <p class="small text-muted-soft mb-1">Continue de onde parou</p>
+                    <p class="fw-semibold mb-0 fs-5">@Model.UltimaAulaTitulo</p>
+                    <p class="small text-muted-soft mb-0">@Model.UltimaAulaMateria</p>
+                </div>
+                <a class="btn btn-primary" asp-controller="Curso" asp-action="Index" asp-route-materia="@Model.UltimaAulaMateria">
+                    Retomar @Svg("arrow-right")
+                </a>
+            </div>
+        </div>
+    }
+
+    <div class="card-soft">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h6 fw-semibold mb-0">Seu desempenho por matéria</h2>
+            <a class="btn btn-sm btn-outline-soft" asp-controller="Plano" asp-action="Index">Ver plano @Svg("arrow-right")</a>
+        </div>
+
+        @if (!Model.Overview.Any())
+        {
+            <p class="small text-muted-soft mb-0">Faça o diagnóstico para ver seu desempenho.</p>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var o in Model.Overview)
+                {
+                    <div class="col-sm-6">
+                        <a class="card-soft d-block text-decoration-none text-body" asp-controller="Curso" asp-action="Index" asp-route-materia="@o.Materia">
+                            <div class="d-flex justify-content-between align-items-baseline">
+                                <span class="fw-semibold">@o.Materia</span>
+                                <span class="small fw-medium">@o.Nivel/100</span>
+                            </div>
+                            <div class="progress-accent mt-2">
+                                <div class="progress-accent-bar" style="width:@(o.Nivel)%"></div>
+                            </div>
+                            <div class="mt-2 small text-muted-soft">@o.Concluidas de @o.Total aulas concluídas</div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

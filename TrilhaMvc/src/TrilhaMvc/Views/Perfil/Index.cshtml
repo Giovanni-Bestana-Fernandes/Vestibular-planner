@@ -1,0 +1,74 @@
+@model PreferencesVm
+@{
+    Layout = "_AuthenticatedLayout";
+}
+
+<div class="container-fluid py-4" style="max-width:48rem">
+    <h1 class="fw-bold mb-4">Suas preferências</h1>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2 small" asp-validation-summary="All"></div>
+    }
+
+    <form asp-controller="Perfil" asp-action="Salvar" method="post">
+        @Html.AntiForgeryToken()
+
+        <section class="card-soft mb-3">
+            <h2 class="h6 fw-semibold mb-3">Vestibulares</h2>
+            <div class="row g-2">
+                @foreach (var v in Vestibulares.Lista)
+                {
+                    <div class="col-sm-6">
+                        <label class="d-flex align-items-center gap-2 border rounded-3 p-2" style="cursor:pointer">
+                            <input class="form-check-input m-0" type="checkbox" name="Vestibulares" value="@v.Id" checked="@(Model.Vestibulares.Contains(v.Id))" />
+                            <span class="small">@v.Nome</span>
+                        </label>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <section class="card-soft mb-3">
+            <div class="mb-3">
+                <label class="form-label small">Curso pretendido</label>
+                <select name="CursoAlvo" class="form-select">
+                    <option value="">Selecione</option>
+                    @foreach (var c in Vestibulares.Cursos)
+                    {
+                        <option value="@c" selected="@(Model.CursoAlvo == c)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small" id="horas-label">Horas por semana: @Model.HorasSemana h</label>
+                <input type="range" class="form-range" name="HorasSemana" min="3" max="60" step="1" value="@Model.HorasSemana"
+                       oninput="document.getElementById('horas-label').textContent = 'Horas por semana: ' + this.value + ' h'" />
+            </div>
+            <div>
+                <label class="form-label small">Data do vestibular</label>
+                <input type="date" class="form-control" name="DataProva" value="@Model.DataProva" />
+            </div>
+        </section>
+
+        <section class="card-soft mb-3">
+            <h2 class="h6 fw-semibold mb-3">Matérias com foco extra</h2>
+            <div class="row g-2">
+                @foreach (var m in Vestibulares.Materias)
+                {
+                    <div class="col-sm-6">
+                        <label class="d-flex align-items-center gap-2 border rounded-3 p-2" style="cursor:pointer">
+                            <input class="form-check-input m-0" type="checkbox" name="MateriasFoco" value="@m" checked="@(Model.MateriasFoco.Contains(m))" />
+                            <span class="small">@m</span>
+                        </label>
+                    </div>
+                }
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-soft" asp-controller="Diagnostico" asp-action="Iniciar">Refazer diagnóstico</a>
+            <button type="submit" class="btn btn-primary">Salvar</button>
+        </div>
+    </form>
+</div>

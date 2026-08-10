@@ -1,0 +1,76 @@
+@model AccountPageVm
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Entrar";
+    var loginActive = Model.ActiveTab != "register";
+}
+
+<div class="min-vh-100 d-flex align-items-center justify-content-center p-4" style="background-color: var(--bg-secondary)">
+    <div style="max-width:26rem;width:100%">
+        <a asp-controller="Home" asp-action="Index" class="mb-4 d-flex align-items-center justify-content-center gap-2 fw-semibold text-decoration-none text-body">
+            @Svg("graduation-cap", "icon text-accent") Trilha
+        </a>
+
+        <div class="card-soft">
+            <ul class="nav nav-pills nav-fill mb-3" id="account-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(loginActive ? "active" : "")" id="tab-login-btn" data-bs-toggle="tab" data-bs-target="#tab-login" type="button" role="tab">Entrar</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link @(!loginActive ? "active" : "")" id="tab-register-btn" data-bs-toggle="tab" data-bs-target="#tab-register" type="button" role="tab">Criar conta</button>
+                </li>
+            </ul>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2 small" role="alert">
+                    <div asp-validation-summary="All"></div>
+                </div>
+            }
+
+            <div class="tab-content">
+                <div class="tab-pane fade @(loginActive ? "show active" : "")" id="tab-login" role="tabpanel">
+                    <form asp-controller="Account" asp-action="Login" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label small" asp-for="Login.Email">Email</label>
+                            <input asp-for="Login.Email" class="form-control" type="email" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small" asp-for="Login.Password">Senha</label>
+                            <input asp-for="Login.Password" class="form-control" type="password" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Entrar</button>
+                    </form>
+                </div>
+
+                <div class="tab-pane fade @(!loginActive ? "show active" : "")" id="tab-register" role="tabpanel">
+                    <form asp-controller="Account" asp-action="Register" method="post" class="mt-2">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label small" asp-for="Register.Nome">Nome</label>
+                            <input asp-for="Register.Nome" class="form-control" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small" asp-for="Register.Email">Email</label>
+                            <input asp-for="Register.Email" class="form-control" type="email" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small" asp-for="Register.Password">Senha</label>
+                            <input asp-for="Register.Password" class="form-control" type="password" minlength="6" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Criar conta</button>
+                    </form>
+                </div>
+            </div>
+
+            @if (Model.GoogleEnabled)
+            {
+                <div class="d-flex align-items-center gap-3 my-3 small text-muted-soft">
+                    <div class="flex-grow-1 border-top"></div> ou <div class="flex-grow-1 border-top"></div>
+                </div>
+                <a asp-controller="Account" asp-action="GoogleLogin" class="btn btn-outline-soft w-100">Continuar com Google</a>
+            }
+        </div>
+    </div>
+</div>

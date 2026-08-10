@@ -1,0 +1,318 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap");
+
+/*
+ * Paleta e tipografia inspiradas no canal "Derivando Ideias" (matemática/física
+ * no YouTube): ciano/turquesa vibrante + grafite quase-preto, tom lógico e
+ * direto. Mesma estrutura de tokens oklch de antes, valores atualizados.
+ */
+:root {
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.1rem;
+  --radius-2xl: 1.35rem;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Poppins", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --bg-background: oklch(0.99 0.005 210);
+  --bg-foreground: oklch(0.19 0.02 240);
+  --bg-card: oklch(1 0 0);
+  --bg-primary: oklch(0.19 0.02 240);
+  --bg-primary-foreground: oklch(0.99 0.005 210);
+  --bg-secondary: oklch(0.94 0.03 205);
+  --bg-secondary-foreground: oklch(0.25 0.04 220);
+  --bg-muted: oklch(0.96 0.01 220);
+  --text-muted: oklch(0.50 0.02 235);
+  --bg-accent: oklch(0.72 0.13 205);
+  --text-accent-foreground: oklch(0.16 0.02 240);
+  --bg-destructive: oklch(0.60 0.22 25);
+  --border-color: oklch(0.90 0.01 220);
+
+  --bs-body-bg: var(--bg-background);
+  --bs-body-color: var(--bg-foreground);
+  --bs-border-color: var(--border-color);
+  --bs-primary: var(--bg-primary);
+  --bs-primary-rgb: 35, 38, 43;
+  --bs-secondary-bg: var(--bg-secondary);
+  --bs-link-color: var(--bg-accent);
+  --bs-link-hover-color: var(--bg-accent);
+}
+
+html {
+  font-size: 15px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  background-color: var(--bg-background);
+  color: var(--bg-foreground);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6, .fw-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--bg-accent);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--bg-primary);
+}
+
+/* ---- Cards / seções no estilo "rounded-2xl border shadow-sm" ---- */
+.card-soft {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  padding: 1.5rem;
+}
+
+.card-soft-dashed {
+  background-color: var(--bg-card);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-2xl);
+  padding: 2.5rem;
+  text-align: center;
+}
+
+.text-muted-soft {
+  color: var(--text-muted) !important;
+}
+
+.text-accent {
+  color: var(--bg-accent) !important;
+}
+
+.bg-accent-soft {
+  background-color: var(--bg-accent);
+  color: var(--text-accent-foreground);
+}
+
+.badge-pill-soft {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  color: var(--bg-secondary-foreground);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+}
+
+.badge-youtube {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, .35);
+  background: rgba(220, 38, 38, .08);
+  color: #dc2626;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  text-decoration: none;
+}
+.badge-youtube:hover { background: rgba(220, 38, 38, .14); color: #dc2626; }
+
+.badge-status-lacuna { color: var(--bg-destructive); border: 1px solid color-mix(in oklch, var(--bg-destructive) 30%, transparent); background: color-mix(in oklch, var(--bg-destructive) 10%, transparent); }
+.badge-status-parcial { color: #b45309; border: 1px solid rgba(245, 158, 11, .3); background: rgba(245, 158, 11, .1); }
+.badge-status-coberto { color: #047857; border: 1px solid rgba(16, 185, 129, .3); background: rgba(16, 185, 129, .1); }
+
+/* ---- Botões: reaproveita bootstrap, ajusta arredondamento/cores ---- */
+.btn {
+  border-radius: var(--radius-lg);
+}
+.btn-primary {
+  background-color: var(--bg-primary);
+  border-color: var(--bg-primary);
+  color: var(--bg-primary-foreground);
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: color-mix(in oklch, var(--bg-primary) 90%, black);
+  border-color: color-mix(in oklch, var(--bg-primary) 90%, black);
+}
+.btn-accent {
+  background-color: var(--bg-accent);
+  border-color: var(--bg-accent);
+  color: var(--text-accent-foreground);
+}
+.btn-accent:hover, .btn-accent:focus {
+  background-color: color-mix(in oklch, var(--bg-accent) 88%, black);
+  border-color: color-mix(in oklch, var(--bg-accent) 88%, black);
+  color: var(--text-accent-foreground);
+}
+.btn-outline-soft {
+  border: 1px solid var(--border-color);
+  color: var(--bg-foreground);
+  background: transparent;
+  border-radius: var(--radius-lg);
+}
+.btn-outline-soft:hover {
+  background-color: var(--bg-secondary);
+}
+
+/* ---- Progresso (nível por matéria) ---- */
+.progress-accent {
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+}
+.progress-accent > .progress-accent-bar {
+  height: 100%;
+  background-color: var(--bg-accent);
+}
+
+/* ---- Alternativa de exercício ---- */
+.opcao-exercicio {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  background: var(--bg-card);
+  transition: border-color .15s ease;
+}
+.opcao-exercicio:hover:not(:disabled) {
+  border-color: var(--bg-accent);
+}
+.opcao-exercicio.correta {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, .1);
+}
+.opcao-exercicio.errada {
+  border-color: var(--bg-destructive);
+  background: color-mix(in oklch, var(--bg-destructive) 10%, transparent);
+}
+.opcao-exercicio.desabilitada {
+  opacity: .6;
+}
+.feedback-exercicio {
+  border-radius: var(--radius-lg);
+  padding: 0.75rem;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+.feedback-exercicio.correta { background: rgba(16, 185, 129, .1); color: #065f46; }
+.feedback-exercicio.errada { background: color-mix(in oklch, var(--bg-destructive) 10%, transparent); color: var(--bg-destructive); }
+
+/* ---- Layout autenticado (sidebar) ---- */
+.trilha-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+.trilha-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background-color: var(--bg-muted);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+.trilha-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1rem 0.5rem;
+  font-weight: 600;
+  color: var(--bg-foreground);
+}
+.trilha-sidebar-group {
+  padding: 0.75rem 0.5rem 0.25rem;
+}
+.trilha-sidebar-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 0 0.75rem;
+  margin-bottom: 0.25rem;
+}
+.trilha-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-lg);
+  color: var(--bg-foreground);
+  font-size: 0.9rem;
+  margin: 0.05rem 0.4rem;
+}
+.trilha-sidebar-link:hover {
+  background-color: var(--bg-secondary);
+  color: var(--bg-foreground);
+}
+.trilha-sidebar-link.active {
+  background-color: var(--bg-secondary);
+  font-weight: 600;
+  color: var(--bg-foreground);
+}
+.trilha-sidebar-footer {
+  margin-top: auto;
+  padding: 0.5rem 0.4rem 1rem;
+  border-top: 1px solid var(--border-color);
+}
+.trilha-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.trilha-topbar {
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.9rem;
+  background-color: var(--bg-card);
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+@media (max-width: 767.98px) {
+  .trilha-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1045;
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+  }
+  .trilha-sidebar.show {
+    transform: translateX(0);
+  }
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+  vertical-align: -0.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-lg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.icon-spin {
+  animation: trilha-spin 1s linear infinite;
+}
+@keyframes trilha-spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,68 @@
+@model List<AdminLessonRowVm>
+@{
+    Layout = "_AuthenticatedLayout";
+    var materiaFiltro = ViewData["MateriaFiltro"] as string;
+}
+
+<div class="container-fluid py-4" style="max-width:72rem">
+    <header class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-4">
+        <div>
+            <h1 class="fw-bold">Aulas</h1>
+            <p class="text-muted-soft mb-0">Catálogo completo da plataforma.</p>
+        </div>
+        <a class="btn btn-primary" asp-controller="AdminAulas" asp-action="Nova">@Svg("plus") Nova aula</a>
+    </header>
+
+    <form method="get" asp-controller="AdminAulas" asp-action="Index" class="mb-3">
+        <select name="materia" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+            <option value="">Todas</option>
+            @foreach (var m in Vestibulares.Materias)
+            {
+                <option value="@m" selected="@(materiaFiltro == m)">@m</option>
+            }
+        </select>
+    </form>
+
+    <div class="card-soft p-0 overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-sm mb-0 align-middle">
+                <thead style="background-color: var(--bg-secondary)">
+                    <tr>
+                        <th class="px-3">Matéria</th>
+                        <th>Tópico</th>
+                        <th>Título</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td class="px-3">@r.Materia</td>
+                            <td>@r.Topico@(string.IsNullOrEmpty(r.Subtopico) ? "" : $" · {r.Subtopico}")</td>
+                            <td class="fw-medium">@r.Titulo</td>
+                            <td>
+                                <span class="badge-pill-soft @(r.Publicada ? "" : "")" style="@(r.Publicada ? "color:#047857;background:rgba(16,185,129,.1)" : "")">
+                                    @(r.Publicada ? "publicada" : "rascunho")
+                                </span>
+                            </td>
+                            <td class="text-end px-3">
+                                <a class="btn btn-sm btn-outline-soft" asp-controller="AdminAulas" asp-action="Editar" asp-route-id="@r.Id">@Svg("pencil")</a>
+                                <form asp-controller="AdminAulas" asp-action="Excluir" method="post" class="d-inline" onsubmit="return confirm('Excluir esta aula?')">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@r.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-soft">@Svg("trash")</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        @if (!Model.Any())
+        {
+            <p class="p-4 text-center small text-muted-soft mb-0">Sem aulas ainda. Crie a primeira.</p>
+        }
+    </div>
+</div>

@@ -1,0 +1,90 @@
+@model PlanoPageVm
+@{
+    Layout = "_AuthenticatedLayout";
+}
+
+<div class="container-fluid py-4" style="max-width:56rem">
+    <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-4">
+        <div>
+            <h1 class="fw-bold">Sua trilha de estudos</h1>
+            <p class="text-muted-soft mt-1 mb-0">Personalizada com base no seu diagnóstico e preferências.</p>
+        </div>
+        <form asp-controller="Plano" asp-action="Gerar" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-soft">@Svg("refresh") Gerar novo plano</button>
+        </form>
+    </div>
+
+    @if (Model.Niveis.Any())
+    {
+        <section class="card-soft mb-3">
+            <h2 class="h6 fw-semibold">Seu nível por matéria</h2>
+            <div class="row g-3 mt-2">
+                @foreach (var l in Model.Niveis)
+                {
+                    <div class="col-sm-6">
+                        <div class="d-flex justify-content-between small">
+                            <span>@l.Materia</span>
+                            <span class="fw-medium">@l.Nivel/100</span>
+                        </div>
+                        <div class="progress-accent mt-1">
+                            <div class="progress-accent-bar" style="width:@(l.Nivel)%"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    @if (Model.Plano is null)
+    {
+        <div class="card-soft-dashed">
+            @Svg("sparkles", "icon-lg text-accent")
+            <p class="mt-3 fw-medium mb-1">Você ainda não tem um plano</p>
+            <p class="small text-muted-soft mb-3">Gere sua primeira trilha personalizada com IA.</p>
+            <form asp-controller="Plano" asp-action="Gerar" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-primary">Gerar plano</button>
+            </form>
+        </div>
+    }
+    else
+    {
+        <section class="card-soft mb-3">
+            <h2 class="h6 fw-semibold">Resumo</h2>
+            <p class="text-muted-soft mt-2 mb-0">@Model.Plano.Resumo</p>
+            @if (Model.Plano.Dicas.Any())
+            {
+                <ul class="mt-3 small mb-0 ps-0" style="list-style:none">
+                    @foreach (var d in Model.Plano.Dicas)
+                    {
+                        <li class="d-flex gap-2"><span class="text-accent">•</span><span>@d</span></li>
+                    }
+                </ul>
+            }
+        </section>
+
+        @foreach (var s in Model.Plano.Semanas)
+        {
+            <section class="card-soft mb-3">
+                <div class="d-flex align-items-baseline justify-content-between mb-3">
+                    <h3 class="h6 fw-semibold mb-0">Semana @s.Numero</h3>
+                    <span class="small text-muted-soft">@s.Foco</span>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var b in s.Blocos)
+                    {
+                        <a class="d-flex align-items-center gap-3 border rounded-3 p-2 small text-decoration-none text-body flex-wrap"
+                           asp-controller="Curso" asp-action="Index" asp-route-materia="@b.Materia">
+                            <span class="fw-medium text-uppercase text-accent" style="width:2.5rem">@b.Dia</span>
+                            <span class="fw-semibold">@b.Materia</span>
+                            <span class="text-muted-soft">— @b.Topico</span>
+                            <span class="badge-pill-soft ms-auto">@b.Tipo · @b.Minutos min</span>
+                            @Svg("arrow-right", "icon text-muted-soft")
+                        </a>
+                    }
+                </div>
+            </section>
+        }
+    }
+</div>

@@ -1,0 +1,137 @@
+@{
+    Layout = "_Layout";
+}
+
+<div class="min-vh-100">
+    <header class="border-bottom">
+        <div class="container py-3 d-flex align-items-center justify-content-between" style="max-width:72rem">
+            <div class="d-flex align-items-center gap-2 fw-heading fw-semibold">
+                @Svg("atom", "icon text-accent")
+                Trilha
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <a asp-controller="Account" asp-action="Index" class="btn btn-outline-soft">Entrar</a>
+                <a asp-controller="Account" asp-action="Index" asp-route-tab="register" class="btn btn-primary">Começar grátis</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container py-5" style="max-width:72rem">
+            <div style="max-width:48rem">
+                <span class="badge-pill-soft">@Svg("atom") Lógica antes da decoreba</span>
+                <h1 class="mt-4 fw-bold" style="font-size:3rem">
+                    Seu cronograma de vestibular, <span class="text-accent">construído com a mesma lógica que resolve uma questão difícil.</span>
+                </h1>
+                <p class="mt-4 fs-5 text-muted-soft">
+                    Nada de fórmula mágica ou macete pra decorar. Faça uma prova diagnóstica
+                    curta e receba uma trilha semanal para Fuvest, Unicamp, Unesp, Provão
+                    Paulista e ENEM — focando no que você realmente precisa entender.
+                </p>
+                <div class="mt-4 d-flex flex-wrap gap-3">
+                    <a asp-controller="Account" asp-action="Index" asp-route-tab="register" class="btn btn-primary btn-lg">Começar diagnóstico</a>
+                    <a href="#como-funciona" class="btn btn-outline-soft btn-lg">Como funciona</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="como-funciona" class="border-top py-5" style="background-color: var(--bg-secondary)">
+            <div class="container" style="max-width:72rem">
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card-soft h-100">
+                            @Svg("target", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">1. Conte seus objetivos</h3>
+                            <p class="mt-2 small text-muted-soft">Escolha vestibulares, curso pretendido e quantas horas por semana você consegue estudar.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-soft h-100">
+                            @Svg("clipboard-check", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">2. Faça a prova diagnóstica</h3>
+                            <p class="mt-2 small text-muted-soft">Questões geradas pela IA testam seu nível por matéria. Leva ~20 minutos.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card-soft h-100">
+                            @Svg("sparkles", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">3. Receba sua trilha</h3>
+                            <p class="mt-2 small text-muted-soft">Plano semanal com blocos de teoria, exercícios e revisão — pesando matérias mais fracas e seus focos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-top py-5">
+            <div class="container" style="max-width:72rem">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <span class="badge-pill-soft">@Svg("youtube") Aulas em vídeo</span>
+                        <h2 class="mt-3 fw-bold" style="font-size:2rem">Quando já existe uma boa explicação em vídeo, por que reinventar a roda?</h2>
+                        <p class="mt-3 text-muted-soft">
+                            Cada aula da trilha pode reunir teoria em texto, exercícios comentados
+                            e um vídeo completo do YouTube — tudo no mesmo lugar, sem sair da
+                            plataforma pra assistir.
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card-soft p-0 overflow-hidden">
+                            <div class="d-flex align-items-center justify-content-center position-relative"
+                                 style="aspect-ratio:16/9;background:linear-gradient(135deg, color-mix(in oklch, var(--bg-accent) 25%, white), color-mix(in oklch, var(--bg-accent) 55%, white));">
+                                @Svg("atom", "icon-lg text-accent")
+                                <span class="position-absolute d-inline-flex align-items-center justify-content-center rounded-circle"
+                                      style="width:3.25rem;height:3.25rem;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(0,0,0,.15)">
+                                    @Svg("play-circle", "icon-lg text-accent")
+                                </span>
+                            </div>
+                            <div class="p-3">
+                                <span class="badge-youtube">@Svg("youtube") Disponível no YouTube</span>
+                                <p class="mt-2 mb-0 fw-semibold small">Ex.: Funções do 2º grau — resolução comentada</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-top py-5" style="background-color: var(--bg-secondary)">
+            <div class="container" style="max-width:72rem">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card-soft h-100">
+                            @Svg("atom", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">Lógica, não decoreba</h3>
+                            <p class="mt-2 small text-muted-soft">Explicações pensadas pra você entender o porquê, não só memorizar o passo a passo.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card-soft h-100">
+                            @Svg("book-open", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">Conteúdo por tópico</h3>
+                            <p class="mt-2 small text-muted-soft">Organizado por matéria e tópico, na ordem certa pra fechar as lacunas que mais pesam.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card-soft h-100">
+                            @Svg("youtube", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">Vídeo quando ajuda</h3>
+                            <p class="mt-2 small text-muted-soft">Aulas podem trazer um vídeo do YouTube embutido, direto no meio do conteúdo.</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <div class="card-soft h-100">
+                            @Svg("target", "icon-lg text-accent")
+                            <h3 class="mt-3 fw-semibold h6">Foco no que falta</h3>
+                            <p class="mt-2 small text-muted-soft">A IA prioriza o que o diagnóstico mostrou que você mais precisa estudar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-top py-4 text-center small text-muted-soft">
+        Feito para estudantes brasileiros · Trilha
+    </footer>
+</div>

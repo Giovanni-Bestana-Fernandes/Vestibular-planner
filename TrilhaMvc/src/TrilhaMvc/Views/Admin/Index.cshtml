@@ -1,0 +1,39 @@
+@model AdminStatsVm
+@{
+    Layout = "_AuthenticatedLayout";
+}
+
+<div class="container-fluid py-4" style="max-width:60rem">
+    <header class="mb-4">
+        <h1 class="fw-bold">Painel admin</h1>
+        <p class="text-muted-soft mb-0">Gerencie o catálogo da plataforma.</p>
+    </header>
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="card-soft h-100">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("book") Aulas publicadas</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem">@Model.Publicadas</div>
+                <div class="small text-muted-soft">de @Model.Total cadastradas</div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="card-soft h-100">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("layers") Tópicos no currículo</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem">@Model.TotalTopicos</div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <a class="card-soft h-100 d-block text-decoration-none text-body" asp-controller="Admin" asp-action="Lacunas">
+                <div class="d-flex align-items-center gap-2 small text-muted-soft">@Svg("alert-triangle") Lacunas estimadas</div>
+                <div class="mt-2 fw-bold" style="font-size:2.25rem;color:var(--bg-destructive)">@Model.Lacunas</div>
+                <div class="small text-muted-soft">ver detalhes →</div>
+            </a>
+        </div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-soft" asp-controller="Admin" asp-action="Lacunas">Ver lacunas</a>
+        <a class="btn btn-outline-soft" asp-controller="AdminAulas" asp-action="Index">Gerenciar aulas</a>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Trilha</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="trilha-shell">
+        @await Html.PartialAsync("_Sidebar")
+
+        <div class="trilha-content">
+            <header class="trilha-topbar">
+                <button id="trilha-sidebar-toggle" class="btn btn-sm btn-outline-soft d-md-none" type="button" aria-label="Abrir menu">
+                    @Svg("chevron-right")
+                </button>
+                <span class="small text-muted-soft">Trilha · plataforma de cursos</span>
+            </header>
+            <main class="flex-grow-1">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <div class="toast-container position-fixed top-0 start-50 translate-middle-x p-3" style="z-index:1080" id="trilha-toasts"></div>
+    @if (TempData["FlashSuccess"] is string flashOk)
+    {
+        <span class="d-none" data-trilha-flash="success">@flashOk</span>
+    }
+    @if (TempData["FlashError"] is string flashErr)
+    {
+        <span class="d-none" data-trilha-flash="error">@flashErr</span>
+    }
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
