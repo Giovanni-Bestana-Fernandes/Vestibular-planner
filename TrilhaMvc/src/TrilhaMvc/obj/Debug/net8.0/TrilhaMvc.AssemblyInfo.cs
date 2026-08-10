@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TrilhaMvc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a8a07ce7c73ebea231c347f1a38c87ea2c0644ac")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8028bb03d16d0898b06d6321a0d31c7505915a4d")]
 [assembly: System.Reflection.AssemblyProductAttribute("TrilhaMvc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TrilhaMvc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
